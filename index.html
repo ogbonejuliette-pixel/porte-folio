@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="description" content="Portfolio de Juliette OGBONE, étudiante en informatique spécialisée dans le développement d'applications au Togo.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <title>Juliette OGBONE — Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b12;
+      --surface: #11101a;
+      --card: #171522;
+      --line: #302641;
+      --text: #f8f6fb;
+      --muted: #c5bfd0;
+      --soft: #aaa2b5;
+      --violet: #a855f7;
+      --light: #d2a6ff;
+      --max-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.7; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; }
+    .container { width: min(var(--max-width), 84%); margin-inline: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgb(17 16 26 / 92%); border-bottom: 1px solid rgb(210 166 255 / 14%); backdrop-filter: blur(14px); }
+    .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { color: var(--light); font-size: 1.25rem; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { color: #e7e2ed; font-size: .9rem; text-decoration: none; transition: color .2s ease; }
+    nav a:hover { color: var(--light); }
+    .menu-btn { display: none; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: white; font-size: 1.25rem; cursor: pointer; }
+    .hero { min-height: min(760px, 86vh); display: grid; align-items: center; padding: 100px 0; background: radial-gradient(ellipse at 78% 38%, #392052 0%, #171322 34%, var(--bg) 74%); }
+    .hero-content { max-width: 760px; }
+    .eyebrow { color: var(--light); font-size: .78rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { margin: 18px 0 4px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.08; letter-spacing: -.045em; }
+    h1 span { color: var(--light); }
+    .hero h2 { margin: 16px 0; color: #ddd3e8; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 500; }
+    .hero p { max-width: 650px; margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 21px; border: 1px solid transparent; border-radius: 8px; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { background: var(--violet); color: white; }
+    .primary:hover { background: #9333ea; }
+    .secondary { border-color: #9b65c8; background: rgb(17 16 26 / 42%); color: white; }
+    .secondary:hover { border-color: var(--light); }
+    section { padding: 82px 0; }
+    .about, .education, .contact { background: var(--surface); }
+    .section-title { margin-bottom: 38px; text-align: center; }
+    .section-title h2 { margin: 0; color: var(--light); font-size: clamp(1.8rem, 4vw, 2.25rem); line-height: 1.25; }
+    .section-title p { margin: 9px 0 0; color: var(--soft); }
+    .about-content { max-width: 790px; margin: auto; color: var(--muted); text-align: center; }
+    .about-content p { margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 18px; }
+    .card { padding: 23px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); transition: transform .2s ease, border-color .2s ease; }
+    .card:hover { transform: translateY(-4px); border-color: var(--violet); }
+    .card h3 { margin: 0 0 9px; color: var(--light); font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .card-link { display: inline-block; margin-top: 14px; color: var(--light); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .education-box { max-width: 760px; margin: auto; padding: 28px; border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: 10px; background: var(--card); }
+    .education-box h3 { margin: 0 0 3px; color: var(--light); }
+    .education-box h4 { margin: 0 0 12px; font-size: 1rem; }
+    .education-box p { margin: 0; color: var(--muted); }
+    .contact { text-align: center; }
+    .contact-details { display: grid; gap: 9px; color: var(--muted); }
+    .contact-details p { margin: 0; }
+    .contact a { color: var(--light); text-underline-offset: 4px; }
+    footer { padding: 24px 16px; background: #08080d; color: var(--soft); font-size: .85rem; text-align: center; }
+    footer p { margin: 3px; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, var(--max-width)); }
+      .header-inner { min-height: 68px; }
+      .menu-btn { display: inline-flex; }
+      nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 14px 24px 20px; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+      nav.active { display: flex; }
+      nav a { padding: 11px 0; text-align: center; }
+      .hero { min-height: 76vh; padding: 78px 0; }
+      section { padding: 66px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#accueil" aria-label="Juliette OGBONE, accueil">JULIETTE.</a>
+      <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-content">
+        <span class="eyebrow">Bienvenue sur mon portfolio</span>
+        <h1>Je suis <span>Juliette OGBONE</span></h1>
+        <h2>Étudiante en informatique</h2>
+        <p>Passionnée par le numérique et le développement d'applications, je suis une étudiante motivée, curieuse et déterminée à développer mes compétences et à contribuer à des projets informatiques.</p>
+        <div class="buttons">
+          <a href="#projets" class="btn primary">Découvrir mes projets</a>
+          <a href="#contact" class="btn secondary">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="apropos">
+      <div class="container">
+        <div class="section-title"><h2>À propos de moi</h2><p>Découvrez mon profil professionnel</p></div>
+        <div class="about-content"><p>Je m'appelle Juliette OGBONE. Je suis étudiante en informatique à l'UCAO, spécialisée dans le développement d'applications. Je m'intéresse à la programmation, à la conception de solutions numériques et aux nouvelles technologies. À travers ma formation et mes projets académiques, je développe mes compétences techniques et ma capacité à résoudre des problèmes. Mon objectif est d'intégrer une entreprise afin d'acquérir une expérience professionnelle, d'apprendre auprès de professionnels et de participer à des projets concrets.</p></div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="section-title"><h2>Mes compétences</h2><p>Technologies et domaines étudiés</p></div>
+        <div class="grid">
+          <article class="card"><h3>HTML</h3><p>Structure et organisation des pages web.</p></article>
+          <article class="card"><h3>CSS</h3><p>Mise en forme et design des interfaces web.</p></article>
+          <article class="card"><h3>Python</h3><p>Programmation et résolution de problèmes.</p></article>
+          <article class="card"><h3>Java</h3><p>Programmation orientée objet.</p></article>
+          <article class="card"><h3>PHP</h3><p>Développement web côté serveur.</p></article>
+          <article class="card"><h3>MySQL</h3><p>Gestion et organisation de bases de données.</p></article>
+          <article class="card"><h3>Algorithmique</h3><p>Logique, structures et résolution algorithmique.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="formation">
+      <div class="container">
+        <div class="section-title"><h2>Ma formation</h2><p>Mon parcours académique</p></div>
+        <div class="education-box"><h3>UCAO</h3><h4>Informatique — Développement d'applications</h4><p>Formation universitaire en informatique, avec apprentissage de la programmation, de l'algorithmique et du développement logiciel.</p></div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-title"><h2>Mes projets</h2><p>Quelques réalisations académiques et personnelles</p></div>
+        <div class="grid">
+          <article class="card">
+            <h3>Gestion d'institut</h3>
+            <p>Application personnelle de gestion des étudiants d'une université, réalisée avec PHP, MySQL, HTML et CSS.</p>
+            <a class="card-link" href="https://dev-girl.site.je/gestion_etudiants" target="_blank" rel="noopener noreferrer">Voir le projet <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card">
+            <h3>Calculateur et manipulateur de polynômes</h3>
+            <p>Application Python de calcul et de manipulation de polynômes à l'aide de listes chaînées.</p>
+            <a class="card-link" href="https://calculateur-1so9.onrender.com" target="_blank" rel="noopener noreferrer">Voir le projet <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-title"><h2>Contact</h2><p>Échangeons autour d'une opportunité professionnelle</p></div>
+        <div class="contact-details">
+          <p><strong>Nom :</strong> Juliette OGBONE</p>
+          <p><strong>Localisation :</strong> Togo</p>
+          <p><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/juliette-ogbone-06a088447" target="_blank" rel="noopener noreferrer">Profil de Juliette</a></p>
+          <p><strong>Email :</strong> <a href="mailto:ogbonejuliette@gmail.com">ogbonejuliette@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="year"></span> Juliette OGBONE.</p><p>Portfolio professionnel — Tous droits réservés.</p></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-btn');
+    const navigation = document.getElementById('navigation');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('active');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navigation.classList.remove('active');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Ouvrir le menu');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
